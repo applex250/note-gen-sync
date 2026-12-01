@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-01T14:46:54.391Z",
-  "updatedAtMs": 1796136414391,
+  "updatedAt": "2026-12-01T14:51:11.769Z",
+  "updatedAtMs": 1796136671769,
   "deviceId": "device_1794734179700_migssgjo5",
   "provider": "github",
   "domains": [
@@ -14,8 +14,8 @@
   ],
   "domainStates": {
     "conversations": {
-      "updatedAt": "2026-12-01T14:46:54.391Z",
-      "updatedAtMs": 1796136414391,
+      "updatedAt": "2026-12-01T14:51:11.769Z",
+      "updatedAtMs": 1796136671769,
       "deviceId": "device_1794734179700_migssgjo5"
     }
   },
