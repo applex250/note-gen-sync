@@ -52,19 +52,13 @@
 审稿人意见：
 
 3. Although the experiments cover different haze densities, real remote sensing images may simultaneously suffer from haze, sensor noise, blur, and illumination variations. Additional experiments involving mixed degradation conditions would help establish the robustness and practical applicability of the proposed method.
+4. The manuscript emphasizes the importance of preserving roads, buildings, and small objects in remote sensing imagery, but the evaluation focuses primarily on image restoration metrics. Additional object detection or semantic segmentation experiments using restored images would help demonstrate whether the improvements translate into practical benefits for remote sensing applications.
 
-6. The manuscript emphasizes the importance of preserving roads, buildings, and small objects in remote sensing imagery, but the evaluation focuses primarily on image restoration metrics. Additional object detection or semantic segmentation experiments using restored images would help demonstrate whether the improvements translate into practical benefits for remote sensing applications.  
-  
-  
 F:\txp001\retudata002\r1-6 是三类下游任务的效果，我们将审稿人3点和6点 联合起来阐述，（上面加了什么只写了一部分，还缺少噪音和模糊描述 都是加了的），我们为了回应审稿人3的意见 给各个下游任务除了加上常规的合成雾 还加上了  
 Sequential composite degradation: 7×7 isotropic Gaussian blur followed by zero-mean additive white Gaussian noise with $\sigma_n=7$.  
 Light-to-moderate composite degradation consisting of slight blur plus low-intensity noise.  
 When applied to hazy images, its relative effect is amplified due to the low contrast of hazy images, and it can be regarded as a light-to-moderate robust disturbance.  
 模糊是在生成雾气的非均匀部分，  
-  
-  
-  
-
 
 [README.MD](http://README.MD)
 
@@ -83,7 +77,6 @@ When applied to hazy images, its relative effect is amplified due to the low con
 算力是 24.5 GMAC（教师 264.1 的 **1/10.8**）。所以对外表述应该是"**0.85 M 参数 / 24.5 GMAC，比 DEA-Net 小 2.5 倍、快 3.2 倍**"  
 我们在实际的5090上测试能够达到100fps左右的效果  
 
-
 ## Main Results (PSNR-Y (dB) / SSIM-Y)
 
 
@@ -96,8 +89,100 @@ When applied to hazy images, its relative effect is amplified due to the low con
 &nbsp;
 
 我们为实现轻量级边缘设备的部署，针对我们原模型做了极致的轻量级优化，在7个数据集下 能达到仅次于fawnet的效果 在整个图中排第二梯队  
-  
+
 同时我们对我们的fawnet模型做了多项下游实验都达到了不错的效果  
+
+本论文的模型代码和轻量化部署代码会在论文录取后上传开源    
   
-本论文的模型代码和轻量化部署代码会在论文录取后上传开源  
+
+
+尊敬的宁博士：
+
+您好！
+
+您的稿件TGRS-2026-09661《面向遥感图像去雾的带互补监督的频率感知小波网络》已经经过《IEEE地球科学与遥感汇刊》（TGRS）编委会评审，稿件建议录用，但需要您妥善处理大修意见。
+
+当您准备提交修改稿时，请访问以下链接：
+[https://ieee.atyponrex.com/submission/submissionBoard/REX-PROD-2-F8A723DA-A67F-4D76-82A4-5C6EEDDD86C3-57E25574-0CE3-49F7-942B-945AA1BC3398-26787/current?idtype=external](https://ieee.atyponrex.com/submission/submissionBoard/REX-PROD-2-F8A723DA-A67F-4D76-82A4-5C6EEDDD86C3-57E25574-0CE3-49F7-942B-945AA1BC3398-26787/current?idtype=external)
+
+建议您参照下文TGRS编委会意见修改论文并重新投稿。
+
+请注意，TGRS有强制的超页收费规则。该收费政策已在最初收稿确认邮件中说明。若稿件最终录用，超页费用将以全部修改完成后的终稿页码为准核算。
+
+提交修改稿时，请逐条回复审稿人意见，内容需包含：
+
+- 哪些修改建议已采纳并完成修改；
+- 哪些建议不予采纳（需要标注并说明理由）；
+- 修改在稿件中的具体位置（全部修改内容都要给出详细信息），请在修改稿中标出改动之处。
+
+请注意，这份逐条回复不要填写在留给主编的保密评论栏内。
+
+根据TGRS规定，修改稿提交截止日期为2027年02月08日。该日期为大修通道失效时间，请在此前一日完成提交。逾期未提交，稿件将按新投稿处理。
+
+**请务必先逐条说明针对审稿意见做出的修改，再上传修改稿件。**
+
+如您遇到问题，请联系：
+
+约翰·赖特
+邮箱：[tgrs-editor@ieee.org](mailto:tgrs-editor@ieee.org)
+
+此致
+敬礼
+
+保罗·舍安德斯教授
+《IEEE地球科学与遥感汇刊》副主编
+
+---
+
+副编辑意见：
+副编辑
+给作者的意见：
+（无意见。请查看意见是否作为邮件附件，或在作者中心的附件中）
+
+---
+
+审稿人意见：
+
+审稿人1
+
+给作者的意见
+概述：
+本文提出一种面向遥感图像去雾的频率感知小波网络（FAWNet）。该框架采用非对称小波编解码结构，分别处理低频雾信息与高频结构细节；进一步引入融合像素重建、傅里叶频率对齐、感知相似度与边缘约束的多粒度监督策略。在7个数据集上开展的实验表明，该方法在模型复杂度适中的前提下，取得了具有竞争力的复原效果。
+
+不足与改进建议：
+
+1. 表IV展示了累积损失的消融实验，但无法判断各个监督项之间是互补关系还是存在部分冗余。作者应补充独立消融实验以及损失权重敏感性实验，更好地论证所选系数的合理性，证明该组合方案的有效性。
+2. FAWNet的多个模块，包括多尺度特征提取、小波分解、跨尺度融合、频域监督等，在以往图像复原工作中已有研究。作者应更清晰地厘清本文与现有架构的区别，说明哪些设计属于实质性技术创新。
+3. 虽然实验覆盖了不同雾浓度场景，但真实遥感图像往往同时存在雾、传感器噪声、模糊以及光照变化等多种退化。建议增加混合退化条件下的实验，验证所提方法的鲁棒性与实际适用性。
+4. 文献综述部分遗漏了若干相关图像复原方法，不利于从特征重建与退化处理角度拓宽研究视角。建议补充讨论代表性工作，包括EchoSR（Information Fusion）、VSPBFR（PR）、UHDRes（TCSVT）。
+5. 表VI给出了参数量与浮点运算量（FLOPs），但这些指标无法完全反映实际推理效率。本文架构包含大量小波编码器模块，可能带来额外计算开销。建议补充推理时延、GPU峰值显存占用，以及不同输入分辨率下的性能结果，增强效率论证的说服力。
+6. 论文强调遥感图像中道路、建筑与小目标的保留十分重要，但评价指标主要采用图像复原指标。建议利用复原后的图像补充目标检测或语义分割实验，验证该复原效果能否为遥感实际应用带来增益。
+
+本人建议稿件大修后录用。
+
+审稿人2
+
+给作者的意见
+
+1. 稿件复用了FSNet与EMPF-Net中的若干算子，包括动态滤波、PIFM、MPQLB、SCTAM。请明确区分新增模块与沿用模块，并说明小波分支相较于现有空频域去雾方法新增的价值。
+2. 公式（2）中将相同的高频响应同时写入LH、HL、HH分量。从保留方向结构的角度看，该做法不符合直觉。文中提到该方案效果优于独立方向投影，请补充对应的定量对比或简要可视化结果支撑该设计。
+3. 公式（12）中的傅里叶损失对整个复频谱施加约束，但文中反复说明该损失用于约束低频雾。请对齐公式形式与设计初衷，可以补充简单的高低频分析或者更精准的文字解释。
+4. 表IV依次加入FFT损失、感知损失与边缘损失，报告得到的性能增益依赖前面的损失项，无法证明每个损失项的独立贡献。建议补充留一法消融分析，或者更严谨地说明该结论的适用前提，增强论证力度。
+5. RICE1、RICE2和CUHK-CR2数据集原本用于去云基准测试（参考文献[67]-[68]），但本文将其作为真实雾数据集使用。请明确评估时的退化类型是雾、薄云还是云污染，并相应调整对真实雾泛化能力的结论表述。
+6. 第IV-A节统一采用200轮训练设置，但对比基线的实验协议细节不足。请说明对比方法的预训练初始化、优化器配置以及模型检查点选择方式，尤其是表I–III中存在性能差异的情况下。
+7. 表VI给出FAWNet在512×512输入下的浮点运算量为264.4 GFLOPs，高于多个对比基线。请补充在RTX 5090显卡上的推理耗时以及峰值显存（如有），让精度与效率之间的权衡更有说服力。
+
+审稿人3
+
+给作者的意见
+本文工作扎实，针对遥感图像去雾开展了较为全面的实验。针对遥感去雾中频域解耦不足的问题，作者设计了基于哈尔小波的编码器主干网络，并提出多粒度联合监督策略。论文行文清晰，实验丰富，消融实验设计合理。但在创新深度、部分设计的动机说明以及实验分析完整性方面仍有提升空间。
+
+1. 引言中提出的两个问题（频率感知分离、互补监督）偏宏观，缺少对遥感去雾特有难点的针对性分析（例如地物尺度跨度大、薄雾与纹理易混淆、多传感器差异等）。建议厘清遥感去雾和自然场景去雾的区别，并说明哪些模块专门用于解决遥感场景的这些特点。
+2. “现有大多数去雾网络学习特征时不具备频率感知能力”这一表述概括过度，论文引用的多篇近期文献（如[2]、[7]、[37]、[46]）已经开展频域建模相关工作。建议修改表述，使其更加严谨。
+3. 哈尔离散小波变换本身创新性有限，整体架构和FSNet [7]、EMPF-Net [6]相似度较高，容易被视作现有组件的工程整合。建议清晰梳理本文算法与文献[6]、[7]的核心差异，说明模块组合背后的协同机制。
+4. 论文仅对比参数量与浮点运算量，未给出推理速度（FPS）。遥感图像去雾可能面向星上实时处理场景，实际推理时延是重要指标。建议补充在相同硬件环境下的运行耗时对比。
+5. 图2的三张子图分别展示WEB、WFEB、ACDRB结构，但正文描述各模块机理时符号体系不统一（例如公式(2)–(7)中输入输出特征混用$x$、$\tilde{x}$、$F$等符号）。建议统一符号规范，或在各子图标题中说明符号含义。
+6. 文中提到“近恒等初始化策略”（LL分支乘以0.01，高频分支乘以0.1），但没有给出系数选取依据。请简要说明该取值来自经验调参还是理论推导。
+7. 引言提出的两个问题偏宏观，缺少遥感去雾特有难点的针对性分析。建议厘清遥感去雾和自然场景去雾的区别，并说明哪些模块专门用于解决遥感场景的这些特点。在此基础上，可以在引言或相关工作部分简要讨论近年前沿成果，例如文献doi:10.1109/TNNLS.2026.3722380、doi:10.1109/TGRS.2026.3684169、doi:10.1109/TGRS.2026.3715923、doi:10.1109/TGRS.2026.3703709，方便读者在遥感深度学习前沿研究版图中定位本文工作。
+
   
